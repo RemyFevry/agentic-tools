@@ -1,7 +1,7 @@
 # berth
 
-> **Status:** early / experimental, pre-release. Everything here is subject to
-> change. Do not depend on it yet.
+> **Status:** early release, actively evolving. The CLI surface is usable but
+> still settling — expect changes between minor versions.
 
 **berth** is a toolkit that turns a pile of cooperating AI coding agents into a
 disciplined, parallel-safe, review-gated development workflow. It does **not**
@@ -118,29 +118,45 @@ It is **atomic** (plans every write, writes nothing until every precondition
 passes), **idempotent** (a second run is a clean no-op), and **fail-closed**
 (refuses non-git targets and unforced overwrites).
 
-### Install (from source)
+### Install
 
-berth is not yet published to npm — it is `"private"` and is meant to be run
-from this repo for now.
+berth is published to npm as
+[`@color-sunset/berth`](https://www.npmjs.com/package/@color-sunset/berth).
 
 ```sh
-git clone <this-repo> agentic-tools
+npm install -g @color-sunset/berth   # or: pnpm add -g @color-sunset/berth
+```
+
+This installs the `berth` CLI globally (requires Node.js ≥ 20). To run it ad
+hoc without installing:
+
+```sh
+npx @color-sunset/berth <command>
+```
+
+#### From source (for development)
+
+```sh
+git clone https://github.com/RemyFevry/agentic-tools.git
 cd agentic-tools
 pnpm install
 pnpm --filter berth build      # emits dist/cli.js (+ chmods it executable)
 ```
 
+When running from source, substitute `node packages/berth/dist/cli.js` for
+`berth` in the examples below.
+
 ### Usage
 
 ```sh
 # install the guard + all three runtime adapters into ./my-repo
-node packages/berth/dist/cli.js init ./my-repo --runtime claude,opencode,pi
+berth init ./my-repo --runtime claude,opencode,pi
 
 # only Claude Code (the default target is the current directory)
-node packages/berth/dist/cli.js init --runtime claude
+berth init --runtime claude
 
 # overwrite an existing install
-node packages/berth/dist/cli.js init ./my-repo --force
+berth init ./my-repo --force
 ```
 
 ```
@@ -242,10 +258,10 @@ the hatch value without launching anything — useful for scripts and inspection
 
 ```sh
 # install the guard + adapters + the full orchestrator
-node packages/berth/dist/cli.js init ./my-repo --with-orchestrator
+berth init ./my-repo --with-orchestrator
 
 # overwrite an existing orchestrator install
-node packages/berth/dist/cli.js init ./my-repo --with-orchestrator --force
+berth init ./my-repo --with-orchestrator --force
 ```
 
 When `--with-orchestrator` is set, `berth init` additionally writes:
